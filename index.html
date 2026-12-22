@@ -205,6 +205,14 @@
 
             const barWidth = canvas.width / data.length; // define a bar width
 
+            const barGradient = ctx.createLinearGradient(0, canvas.height, 0, 30);
+            barGradient.addColorStop(0, "rgba(59, 47, 158, 0.9)");
+            barGradient.addColorStop(0.5, "rgba(0, 180, 216, 0.8)");
+            barGradient.addColorStop(1, "rgba(56, 249, 215, 0.7)");
+
+            ctx.fillStyle = barGradient;
+            ctx.shadowColor = "rgb(56, 249, 215)";
+
             for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
                 const height = data[i];
 
