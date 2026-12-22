@@ -5,9 +5,25 @@
     <title>Audio Visualizer</title>
 </head>
 <body>
-    <input type="file" id="file" accept="audio/*">
-    <audio id="audio" controls></audio>
-    <canvas id="canvas" width="800" height="300"></canvas>
+    <main class="tank">
+        <div class="header">
+            <div>
+                <h1 class="title">Dive into a song</h1>
+            </div>
+            <label for="file" class="upload-btn">Upload audio</label>
+            <input type="file" id="file" accept="audio/*">
+        </div>
+        
+        <div class="viewport">
+            <canvas id="canvas" width="800" height="300"></canvas>
+        </div>
+
+        <div>
+            <div class="track-name" id="track-name">No audio loaded</div>
+            <audio id="audio" controls></audio>
+        </div>
+    
+    </main>
 
     <script>
         const file = document.getElementById("file"); // file uploader
