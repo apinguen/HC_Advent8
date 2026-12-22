@@ -187,7 +187,13 @@
 
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.r + 0.75, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgb(56, 249, 215)';
+                if (isPlaying) {
+                    ctx.fillStyle = 'rgba(56, 249, 215, 1)';
+                } else {
+                    ctx.fillStyle = 'rgba(56, 249, 215,' + p.alpha + ')'
+                }
+                ctx.shadowColor = "#rgb(56, 249, 215)";
+                ctx.shadowBlur = 10;
                 ctx.fill();
             }
         }
