@@ -221,12 +221,15 @@
                     height = 10 + Math.sin(time * 0.002 + i * 0.25) * 6;
                 }
 
-                ctx.fillRect(
+                ctx.beginPath();
+                ctx.roundRect(
                     i * barWidth,
                     canvas.height - height,
                     barWidth - 1,
-                    height
+                    height,
+                    [4, 4, 0, 0]
                 ); // create one bar!
+                ctx.fill();
             }
 
             drawParticles();
