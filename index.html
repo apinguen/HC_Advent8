@@ -198,7 +198,7 @@
             }
         }
 
-        function draw() { // define a function called 'draw'
+        function draw(time = 0) { // define a function called 'draw'
             analyzer.getByteFrequencyData(data);
 
             ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
@@ -214,7 +214,12 @@
             ctx.shadowColor = "rgb(56, 249, 215)";
 
             for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
-                const height = data[i];
+                let height = 0;
+                if (isPlaying) {
+                    height = data[0];
+                } else {
+                    height = 10 + Math.sin(time * 0.002 + i * 0.25) * 6;
+                }
 
                 ctx.fillRect(
                     i * barWidth,
@@ -227,7 +232,6 @@
             drawParticles();
             requestAnimationFrame(draw); 
         }
-
     </script>
 </body>
 </html>
