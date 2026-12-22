@@ -107,7 +107,7 @@
         </div>
 
         <div>
-            <div class="track-name" id="track-name">No audio loaded</div>
+            <div class="track-name" id="trackName">No audio loaded</div>
             <audio id="audio" controls></audio>
         </div>
     
@@ -134,6 +134,8 @@
             if (!file.files.length) return; // only run if a file was selected
 
             audio.src = URL.createObjectURL(file.files[0]); // turn your audio into usable data for your script
+
+            trackName.textContent = "Loaded: " + file.files[0].name;
         };
 
         let audioCtx; // lets us interact with the browser's audio
